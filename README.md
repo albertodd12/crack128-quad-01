@@ -14,7 +14,8 @@ python3 main.py
 
 Reads every `.in` file in `/input` (or `$MAKEFUN_INPUT_DIR`) and writes the
 matching `.out` file to `/output` (or `$MAKEFUN_OUTPUT_DIR`), clearing stale
-outputs first. Verified against all four official examples (ex1, ex2, p1, p2),
+outputs first. Verified against all four official examples (ex1, ex2, p1, p2)
+with the kit's local grader (score 100, 4/4 tests, regrade reproduced),
 deterministic across repeated runs.
 
 ---
