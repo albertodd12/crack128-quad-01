@@ -251,14 +251,20 @@ def solve(nums):
 def main():
     indir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
     outdir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    name = [f for f in os.listdir(indir) if f.endswith(".in")][0]
-    with open(os.path.join(indir, name), "rb") as fh:
-        data = fh.read().split()
-    nums = list(map(int, data[1:1 + int(data[0])]))
-    lines = solve(nums)
+    names = sorted(f for f in os.listdir(indir) if f.endswith(".in"))
     os.makedirs(outdir, exist_ok=True)
-    with open(os.path.join(outdir, name[:-3] + ".out"), "w") as fh:
-        fh.write("\n".join(lines) + "\n")
+    # Clear stale outputs (contents only; /output may be a mounted volume).
+    for f in os.listdir(outdir):
+        p = os.path.join(outdir, f)
+        if os.path.isfile(p):
+            os.remove(p)
+    for name in names:
+        with open(os.path.join(indir, name), "rb") as fh:
+            data = fh.read().split()
+        nums = list(map(int, data[1:1 + int(data[0])]))
+        lines = solve(nums)
+        with open(os.path.join(outdir, name[:-3] + ".out"), "w") as fh:
+            fh.write("\n".join(lines) + "\n")
 
 if __name__ == "__main__":
     main()

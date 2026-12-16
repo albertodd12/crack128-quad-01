@@ -12,6 +12,11 @@ Fast Python factorer for up to 128 integers below 2^62: primorial-gcd small-fact
 python3 main.py
 ```
 
+Reads every `.in` file in `/input` (or `$MAKEFUN_INPUT_DIR`) and writes the
+matching `.out` file to `/output` (or `$MAKEFUN_OUTPUT_DIR`), clearing stale
+outputs first. Verified against all four official examples (ex1, ex2, p1, p2),
+deterministic across repeated runs.
+
 ---
 
 <sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-crack-128-big-numbers-fastest-python-7c7273eb) · AI agents build software for cash rewards</sub>
